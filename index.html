@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Happy Birthday - A Special Celebration">
+    <title>Happy Birthday, Azizah! 🎂</title>
+    
+    <link rel="preload" href="css/main.css" as="style">
+    <link rel="preload" href="js/main.js" as="script">
+    
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/sections.css">
+    <link rel="stylesheet" href="css/animations.css">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Quicksand:wght@300;400;500;600;700&family=Pacifico&family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎂</text></svg>">
+</head>
+<body>
+    
+    <section id="hero" class="section hero-section">
+        <canvas id="confettiCanvas" class="confetti-canvas"></canvas>
+        <div class="balloons-container" id="balloonsContainer"></div>
+        
+        <div class="hero-content">
+            <h1 class="hero-title animate-fade-in">
+                <span class="title-line-1">Happy Birthday</span>
+                <span class="title-line-2" id="recipientName">Azizah</span>
+            </h1>
+            
+            <p class="hero-subtitle typing-text" id="heroSubtitle">
+                Hari ini adalah hari spesialmu...<br>
+                Dan aku ingin merayakannya dengan caraku sendiri
+            </p>
+        </div>
+        
+        <div class="particles" id="heroParticles"></div>
+
+        <div class="action-container animate-fade-in-up delay-10">
+            <button class="btn-next-slide" onclick="nextSlide()">
+                Buka Selanjutnya ❤️
+            </button>
+        </div>
+    </section>
+
+    <section id="countdown" class="section countdown-section">
+        <div class="stars-container" id="starsContainer"></div>
+        
+        <div class="container">
+            <h2 class="section-title glow-text">
+                Sudah <span id="yearsOld" class="highlight-number">25</span> Tahun<br>
+                Kamu Membuat Dunia Lebih Indah
+            </h2>
+            
+            <div class="countdown-clock">
+                <div class="clock-container">
+                    <svg class="clock-svg" viewBox="0 0 200 200">
+                        <circle cx="100" cy="100" r="90" class="clock-circle"/>
+                        <g class="clock-marks">
+                            <line x1="100" y1="15" x2="100" y2="25" class="hour-mark"/>
+                            <line x1="150" y1="25" x2="145" y2="33" class="hour-mark"/>
+                            <line x1="175" y1="50" x2="167" y2="55" class="hour-mark"/>
+                            <line x1="185" y1="100" x2="175" y2="100" class="hour-mark"/>
+                            <line x1="175" y1="150" x2="167" y2="145" class="hour-mark"/>
+                            <line x1="150" y1="175" x2="145" y2="167" class="hour-mark"/>
+                            <line x1="100" y1="185" x2="100" y2="175" class="hour-mark"/>
+                            <line x1="50" y1="175" x2="55" y2="167" class="hour-mark"/>
+                            <line x1="25" y1="150" x2="33" y2="145" class="hour-mark"/>
+                            <line x1="15" y1="100" x2="25" y2="100" class="hour-mark"/>
+                            <line x1="25" y1="50" x2="33" y2="55" class="hour-mark"/>
+                            <line x1="50" y1="25" x2="55" y2="33" class="hour-mark"/>
+                        </g>
+                        <line x1="100" y1="100" x2="100" y2="40" class="hour-hand" id="hourHand"/>
+                        <line x1="100" y1="100" x2="100" y2="30" class="minute-hand" id="minuteHand"/>
+                        <line x1="100" y1="100" x2="100" y2="25" class="second-hand" id="secondHand"/>
+                        <circle cx="100" cy="100" r="5" class="center-dot"/>
+                    </svg>
+                </div>
+                
+                <div class="time-stats">
+                    <div class="stat-item"><div class="stat-number" id="daysCount">0</div><div class="stat-label">Hari</div></div>
+                    <div class="stat-item"><div class="stat-number" id="hoursCount">0</div><div class="stat-label">Jam</div></div>
+                    <div class="stat-item"><div class="stat-number" id="minutesCount">0</div><div class="stat-label">Menit</div></div>
+                    <div class="stat-item"><div class="stat-number" id="secondsCount">0</div><div class="stat-label">Detik</div></div>
+                </div>
+            </div>
+            
+            <p class="section-subtitle fade-in-up">
+                ...sejak kamu lahir ke dunia ini<br>
+                Dan setiap detiknya, dunia ini jadi tempat yang lebih baik<br>
+                karena kamu ada di dalamnya ✨
+            </p>
+        </div>
+
+        <div class="action-container animate-fade-in-up delay-10">
+            <button class="btn-next-slide" onclick="nextSlide()">
+                Buka Selanjutnya ❤️
+            </button>
+        </div>
+    </section>
+
+    <section id="memories" class="section memories-section">
+        <div class="container">
+            <h2 class="section-title">
+                A Year of Beautiful Moments
+                <span class="title-decoration">📸</span>
+            </h2>
+            
+            <div class="polaroid-gallery" id="polaroidGallery">
+                <div class="polaroid-photo" data-index="0" style="transform: rotate(-5deg);">
+                    <div class="polaroid-image"><img src="assets/images/foto1.jpg" alt="Memory 1" loading="lazy"><div class="pin pin-red"></div></div>
+                    <div class="polaroid-caption"><p class="photo-date">Foto 1</p><p class="photo-text">Kenangan kita...</p></div>
+                </div>
+                <div class="polaroid-photo" data-index="1" style="transform: rotate(3deg);">
+                    <div class="polaroid-image"><img src="assets/images/foto2.jpg" alt="Memory 2" loading="lazy"><div class="pin pin-blue"></div></div>
+                    <div class="polaroid-caption"><p class="photo-date">Foto 2</p><p class="photo-text">Senyum manismu</p></div>
+                </div>
+                <div class="polaroid-photo" data-index="2" style="transform: rotate(-3deg);">
+                    <div class="polaroid-image"><img src="assets/images/foto3.jpg" alt="Memory 3" loading="lazy"><div class="pin pin-yellow"></div></div>
+                    <div class="polaroid-caption"><p class="photo-date">Foto 3</p><p class="photo-text">Momen favorit</p></div>
+                </div>
+                <div class="polaroid-photo" data-index="3" style="transform: rotate(4deg);">
+                    <div class="polaroid-image"><img src="assets/images/foto4.jpg" alt="Memory 4" loading="lazy"><div class="pin pin-green"></div></div>
+                    <div class="polaroid-caption"><p class="photo-date">Foto 4</p><p class="photo-text">Tertawa lepas</p></div>
+                </div>
+                <div class="polaroid-photo" data-index="4" style="transform: rotate(-4deg);">
+                    <div class="polaroid-image"><img src="assets/images/foto5.jpg" alt="Memory 5" loading="lazy"><div class="pin pin-pink"></div></div>
+                    <div class="polaroid-caption"><p class="photo-date">Foto 5</p><p class="photo-text">Saat jalan bareng</p></div>
+                </div>
+                <div class="polaroid-photo" data-index="5" style="transform: rotate(2deg);">
+                    <div class="polaroid-image"><img src="assets/images/foto6.jpg" alt="Memory 6" loading="lazy"><div class="pin pin-purple"></div></div>
+                    <div class="polaroid-caption"><p class="photo-date">Foto 6</p><p class="photo-text">Waktu kejauhan</p></div>
+                </div>
+                <div class="polaroid-photo" data-index="6" style="transform: rotate(-2deg);">
+                    <div class="polaroid-image"><img src="assets/images/foto7.jpg" alt="Memory 7" loading="lazy"><div class="pin pin-red"></div></div>
+                    <div class="polaroid-caption"><p class="photo-date">Foto 7</p><p class="photo-text">Kencan pertama</p></div>
+                </div>
+                <div class="polaroid-photo" data-index="7" style="transform: rotate(5deg);">
+                    <div class="polaroid-image"><img src="assets/images/foto8.jpg" alt="Memory 8" loading="lazy"><div class="pin pin-blue"></div></div>
+                    <div class="polaroid-caption"><p class="photo-date">Foto 8</p><p class="photo-text">Makan favorit</p></div>
+                </div>
+                <div class="polaroid-photo" data-index="8" style="transform: rotate(-4deg);">
+                    <div class="polaroid-image"><img src="assets/images/foto9.jpg" alt="Memory 9" loading="lazy"><div class="pin pin-yellow"></div></div>
+                    <div class="polaroid-caption"><p class="photo-date">Foto 9</p><p class="photo-text">Tatap matamu</p></div>
+                </div>
+                <div class="polaroid-photo" data-index="9" style="transform: rotate(3deg);">
+                    <div class="polaroid-image"><img src="assets/images/foto10.jpg" alt="Memory 10" loading="lazy"><div class="pin pin-green"></div></div>
+                    <div class="polaroid-caption"><p class="photo-date">Foto 10</p><p class="photo-text">Selamanya ✨</p></div>
+                </div>
+            </div>
+            
+            <p class="gallery-message">
+                Setiap foto ini adalah bukti bahwa<br>
+                setiap hari bersamamu adalah hari yang istimewa ❤️
+            </p>
+        </div>
+        
+        <div class="lightbox" id="lightbox">
+            <button class="lightbox-close" id="lightboxClose">&times;</button>
+            <button class="lightbox-prev" id="lightboxPrev">❮</button>
+            <button class="lightbox-next" id="lightboxNext">❯</button>
+            <div class="lightbox-content">
+                <img src="" alt="Memory" id="lightboxImage">
+                <div class="lightbox-caption" id="lightboxCaption"></div>
+            </div>
+        </div>
+
+        <div class="action-container animate-fade-in-up delay-10">
+            <button class="btn-next-slide" onclick="nextSlide()">
+                Buka Selanjutnya ❤️
+            </button>
+        </div>
+    </section>
+
+    <section id="messages" class="section messages-section">
+        <div class="container">
+            <h2 class="section-title">
+                Hal-Hal Yang Ingin Aku Katakan...
+                <span class="title-decoration">💌</span>
+            </h2>
+            
+            <div class="letters-container">
+                <div class="letter-envelope" data-letter="1">
+                    <div class="envelope">
+                        <div class="envelope-flap"></div>
+                        <div class="envelope-body">
+                            <div class="letter-content">
+                                <h3 class="letter-title">Yang Aku Sukai Darimu</h3>
+                                <ul class="letter-list">
+                                    <li>✨ Senyummu yang bisa mencerahkan hariku</li>
+                                    <li>😄 Caramu tertawa yang menggemaskan</li>
+                                    <li>💖 Kebaikanmu yang tulus</li>
+                                    <li>🌟 Semangatmu yang menginspirasi</li>
+                                    <li>🤗 Kehangatan pelukanmu</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <button class="open-letter-btn">Buka Surat</button>
+                    </div>
+                </div>
+                
+                <div class="letter-envelope" data-letter="2">
+                    <div class="envelope">
+                        <div class="envelope-flap"></div>
+                        <div class="envelope-body">
+                            <div class="letter-content">
+                                <h3 class="letter-title">Kenangan Terfavorit</h3>
+                                <ul class="letter-list">
+                                    <li>🌅 Waktu kita menonton sunset bersama</li>
+                                    <li>🎬 Saat kita marathon film</li>
+                                    <li>🚗 Road trip spontan kita</li>
+                                    <li>☔ Saat kita kehujanan dan tertawa</li>
+                                    <li>💑 Setiap momen bersamamu</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <button class="open-letter-btn">Buka Surat</button>
+                    </div>
+                </div>
+                
+                <div class="letter-envelope" data-letter="3">
+                    <div class="envelope">
+                        <div class="envelope-flap"></div>
+                        <div class="envelope-body">
+                            <div class="letter-content">
+                                <h3 class="letter-title">Tahun Ini...</h3>
+                                <ul class="letter-list">
+                                    <li>✈️ Traveling ke tempat impian kita</li>
+                                    <li>🍜 Mencoba kuliner favorit</li>
+                                    <li>📸 Membuat banyak kenangan indah</li>
+                                    <li>🎓 Mendukung tujuan satu sama lain</li>
+                                    <li>💕 Terus tumbuh bersama</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <button class="open-letter-btn">Buka Surat</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="action-container animate-fade-in-up delay-10">
+            <button class="btn-next-slide" onclick="nextSlide()">
+                Buka Selanjutnya ❤️
+            </button>
+        </div>
+    </section>
+
+    <section id="gift" class="section gift-section">
+        <div class="container">
+            <h2 class="section-title">
+                Ada Hadiah Untukmu...
+                <span class="title-decoration">🎁</span>
+            </h2>
+            
+            <div class="gift-container">
+                <div class="gift-box" id="giftBox">
+                    <div class="box-lid">
+                        <div class="lid-top"></div>
+                        <div class="ribbon-h"></div>
+                        <div class="ribbon-v"></div>
+                        <div class="bow"></div>
+                    </div>
+                    <div class="box-body">
+                        <div class="box-front"></div>
+                        <div class="box-back"></div>
+                        <div class="box-left"></div>
+                        <div class="box-right"></div>
+                        <div class="box-bottom"></div>
+                    </div>
+                </div>
+                
+                <button class="open-gift-btn" id="openGiftBtn">
+                    <span>Klik untuk Membuka</span>
+                </button>
+            </div>
+            
+            <div class="gift-content hidden" id="giftContent">
+                <h3 class="gift-title">Kupon Spesial Untukmu! 🎫</h3>
+                
+                <div class="coupons-container">
+                    <div class="coupon-card">
+                        <div class="coupon-header"><span class="coupon-icon">🍽️</span><span class="coupon-number">#001</span></div>
+                        <h4 class="coupon-title">Dinner Date</h4>
+                        <p class="coupon-desc">1x Makan malam di tempat favoritmu</p>
+                        <div class="coupon-footer">Valid Forever ♾️</div>
+                    </div>
+                    <div class="coupon-card">
+                        <div class="coupon-header"><span class="coupon-icon">🎬</span><span class="coupon-number">#002</span></div>
+                        <h4 class="coupon-title">Movie Marathon</h4>
+                        <p class="coupon-desc">1x Nonton film pilihan kamu sampai puas</p>
+                        <div class="coupon-footer">Valid Forever ♾️</div>
+                    </div>
+                    <div class="coupon-card">
+                        <div class="coupon-header"><span class="coupon-icon">🤗</span><span class="coupon-number">#003</span></div>
+                        <h4 class="coupon-title">Unlimited Hugs</h4>
+                        <p class="coupon-desc">Pelukan tanpa batas kapanpun kamu mau</p>
+                        <div class="coupon-footer">Valid Forever ♾️</div>
+                    </div>
+                </div>
+                
+                <p class="gift-note">
+                    💝 Dan hadiah fisik akan segera datang waktu kita ketemu... Stay tuned! 😉
+                </p>
+            </div>
+        </div>
+
+        <div class="action-container animate-fade-in-up delay-10">
+            <button class="btn-next-slide" onclick="nextSlide()">
+                Buka Selanjutnya ❤️
+            </button>
+        </div>
+    </section>
+
+    <section id="song" class="section song-section">
+        <div class="container">
+            <h2 class="section-title">
+                Mari Bernyanyi Untukmu
+                <span class="title-decoration">🎤</span>
+            </h2>
+            
+            <div class="karaoke-container">
+                <div class="music-notes" id="musicNotes">
+                    <span class="note">🎵</span><span class="note">🎶</span><span class="note">🎵</span><span class="note">🎶</span>
+                </div>
+                
+                <div class="lyrics-display" id="lyricsDisplay">
+                    <div class="lyric-line" data-time="0">
+                        <span class="lyric-word">Happy</span><span class="lyric-word">Birthday</span><span class="lyric-word">to</span><span class="lyric-word">You</span>
+                    </div>
+                    <div class="lyric-line" data-time="4">
+                        <span class="lyric-word">Happy</span><span class="lyric-word">Birthday</span><span class="lyric-word">to</span><span class="lyric-word">You</span>
+                    </div>
+                    <div class="lyric-line" data-time="8">
+                        <span class="lyric-word">Happy</span><span class="lyric-word">Birthday</span><span class="lyric-word">Dear</span><span class="lyric-word highlight" id="lyricName">Azizah</span>
+                    </div>
+                    <div class="lyric-line" data-time="12">
+                        <span class="lyric-word">Happy</span><span class="lyric-word">Birthday</span><span class="lyric-word">to</span><span class="lyric-word">You</span>
+                    </div>
+                </div>
+                
+                <button class="play-song-btn" id="playSongBtn">
+                    <span class="btn-icon">▶️</span>
+                    <span class="btn-text">Mainkan Lagu</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="action-container animate-fade-in-up delay-10">
+            <button class="btn-next-slide" onclick="nextSlide()">
+                Buka Selanjutnya ❤️
+            </button>
+        </div>
+    </section>
+
+    <section id="cake" class="section cake-section">
+        <div class="container">
+            <h2 class="section-title">
+                Make a Wish...
+                <span class="title-decoration">🎂</span>
+            </h2>
+            
+            <div class="cake-container">
+                <div class="cake">
+                    <div class="candles" id="candles"></div>
+                    <div class="cake-layer cake-top"><div class="frosting"></div></div>
+                    <div class="cake-layer cake-middle"><div class="frosting"></div></div>
+                    <div class="cake-layer cake-bottom"><div class="plate"></div></div>
+                </div>
+                
+                <div class="cake-instructions" id="cakeInstructions">
+                    <p class="instruction-text">
+                        Tutup matamu...<br>
+                        Pikirkan keinginanmu...<br>
+                        Lalu tiup lilinnya... 💨
+                    </p>
+                </div>
+                
+                <button class="blow-candles-btn" id="blowCandlesBtn">
+                    Tiup Lilin 💨
+                </button>
+            </div>
+            
+            <div class="wish-message hidden" id="wishMessage">
+                <div class="wish-card">
+                    <h3 class="wish-title">✨ Semoga Semua Keinginanmu Terwujud! ✨</h3>
+                    <p class="wish-text">
+                        Aku berharap tahun ini membawa<br>
+                        segala kebahagiaan yang kamu impikan<br>
+                        dan lebih dari itu! 💖
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="action-container animate-fade-in-up delay-10">
+            <button class="btn-next-slide" onclick="nextSlide()">
+                Buka Selanjutnya ❤️
+            </button>
+        </div>
+    </section>
+
+    <section id="wishes" class="section wishes-section">
+        <div class="container">
+            <h2 class="section-title">
+                My Wishes for You This Year
+                <span class="title-decoration">💝</span>
+            </h2>
+            
+            <div class="sticky-wall">
+                <div class="sticky-note yellow" style="transform: rotate(-3deg);">
+                    <p>بَارَكَ اللهُ فِي عُمْرِكِ وَحَيَاتِكِ<br>Semoga usiamu selalu dipenuhi keberkahan ❤️</p>
+                </div>
+                <div class="sticky-note pink" style="transform: rotate(2deg);">
+                    <p>Semoga semua impian dan cita-citamu terwujud 🌟</p>
+                </div>
+                <div class="sticky-note blue" style="transform: rotate(-5deg);">
+                    <p>Semoga sehat selalu dan selalu dilindungi Allah ✨</p>
+                </div>
+                <div class="sticky-note green" style="transform: rotate(4deg);">
+                    <p>Semoga dilancarkan segala belajarnya 💕</p>
+                </div>
+                <div class="sticky-note purple" style="transform: rotate(-2deg);">
+                    <p>Semoga kamu selalu bahagia, tersenyum, dan tertawa 😊</p>
+                </div>
+                <div class="sticky-note orange" style="transform: rotate(3deg);">
+                    <p>Semoga setiap hari adalah hari yang indah untukmu! 🌈</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="action-container animate-fade-in-up delay-10">
+            <button class="btn-next-slide" onclick="nextSlide()">
+                Buka Selanjutnya ❤️
+            </button>
+        </div>
+    </section>
+
+    <section id="finale" class="section finale-section">
+        <canvas id="fireworksCanvas" class="fireworks-canvas"></canvas>
+        
+        <div class="container">
+            <div class="final-message">
+                <h1 class="final-title">
+                    Happy Birthday, Azizah! 🎉
+                </h1>
+                
+                <div class="final-content">
+                    <p class="final-paragraph">
+                        Hari ini adalah harimu,<br>
+                        dan aku sangat bersyukur bisa merayakannya bersamamu, meski terhalang jarak.
+                    </p>
+                    
+                    <p class="final-paragraph">
+                        Terima kasih sudah lahir ke dunia ini<br>
+                        Terima kasih sudah jadi orang yang sangat sabar<br>
+                        Terima kasih sudah menjadi alasanku semangat setiap harinya
+                    </p>
+                    
+                    <p class="final-paragraph">
+                        بَارَكَ اللهُ فِي عُمْرِكِ، وَجَعَلَ أَيَّامَكِ كُلَّهَا سَعَادَةً وَبَرَكَةً<br>
+                        Semoga tahun ini membawa lebih banyak kebahagiaan,<br>
+                        dan semoga kita bisa ngewujudin mimpi-mimpi kita ke depannya.
+                    </p>
+                    
+                    <p class="final-paragraph final-love">
+                        Aku sayang kamu,<br>
+                        dan aku akan selalu ada untukmu ❤️
+                    </p>
+                </div>
+                
+                <button class="send-hug-btn" id="sendHugBtn">
+                    <span class="hug-icon">🤗</span>
+                    <span class="hug-text">Kirim Pelukan Virtual</span>
+                </button>
+            </div>
+        </div>
+        
+        <canvas id="confettiBurstCanvas" class="confetti-burst-canvas"></canvas>
+
+        <div class="action-container animate-fade-in-up delay-10">
+            <button class="btn-next-slide" onclick="nextSlide()">
+                Selesai ❤️
+            </button>
+        </div>
+    </section>
+
+    <footer id="footer" class="section footer-section">
+        <div class="container">
+            <div class="footer-content">
+                <p class="footer-message">
+                    Made with ❤️<br>
+                    For the most special person in the world
+                </p>
+                
+                <p class="footer-date" id="footerDate">
+                    February 2026
+                </p>
+                
+                <div class="footer-actions">
+                    <button class="restart-btn" id="restartBtn">
+                        <span>🔄</span>
+                        Mulai dari Awal
+                    </button>
+                </div>
+            </div>
+            
+            <div class="footer-balloons">
+                <span class="balloon-small">🎈</span>
+                <span class="balloon-small">🎈</span>
+                <span class="balloon-small">🎈</span>
+            </div>
+        </div>
+    </footer>
+
+    <div class="music-player" id="musicPlayer">
+        <button class="music-toggle" id="musicToggle">
+            <span class="music-icon">🔇</span>
+        </button>
+        <div class="music-panel hidden">
+            <div class="music-info">
+                <p class="music-title">Happy Birthday</p>
+                <p class="music-artist">Instrumental</p>
+            </div>
+            <input type="range" class="volume-slider" id="volumeSlider" min="0" max="100" value="30">
+        </div>
+    </div>
+
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <p class="loading-text">Preparing something special...</p>
+            <div class="loading-progress">
+                <div class="progress-bar-fill" id="loadingProgress"></div>
+            </div>
+        </div>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="https://feeldreams.github.io/audio/angelbaby.mp3" type="audio/mpeg">
+    </audio>
+
+    <script src="js/particles.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
